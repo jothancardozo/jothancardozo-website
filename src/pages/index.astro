@@ -1,0 +1,69 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+import Card from '../components/Card.astro';
+const posts = (await getCollection('posts', ({data}) => !data.draft))
+  .sort((a,b) => a.data.order - b.data.order || a.id.localeCompare(b.id));
+const projects = posts.filter(post => post.data.section === 'projects');
+const writing = posts.filter(post => post.data.section === 'writing');
+---
+<Layout title="Home" description="Jothan Cardozo - projects, writing and experiments in software and technology.">
+    <div class="content-grid">
+      <section class="feed">
+        <article class="featured-post">
+          <div class="post-copy">
+            <div class="post-category"><span class="category-dot"></span> FEATURED PROJECT</div>
+            <a href="#projects" class="post-title">Building things with code, curiosity and a camera</a>
+            <p>A collection of projects and experiments across software engineering, computer vision and interactive technology.</p>
+            <div class="post-meta"><span>⌑ &nbsp; PROJECTS</span><span>↗ &nbsp; EXPLORE</span></div>
+          </div>
+          <a class="thumb thumb-feature" href="#projects" aria-label="View featured projects">
+            <div class="feature-window">
+              <div class="window-bar"><i></i><i></i><i></i><span>PROJECTS / 2027</span></div>
+              <div class="window-content"><div class="window-sidebar"></div><div class="window-main"><b></b><b></b><b></b><div class="window-chart"><span></span><span></span><span></span><span></span><span></span><span></span></div></div></div>
+            </div>
+            <span class="thumb-caption">IDEAS → PROTOTYPES → PROJECTS</span>
+          </a>
+        </article>
+
+        <div class="feed-heading" id="projects"><h2>Projects & experiments</h2><span>WHAT I'VE BEEN WORKING ON</span></div>
+
+        {projects.map(post => <Card post={post} />)}
+
+        
+
+        <div class="feed-heading" id="writing"><h2>Notes from the process</h2><span>LEARNING IN PUBLIC</span></div>
+        {writing.map(post => <Card post={post} />)}
+      </section>
+
+      <aside class="rightbar">
+        <section class="side-section">
+          <h3>Recently updated</h3>
+          <a href="/ispy/">iSpy - Smart Camera <span>↗</span></a>
+          <a href="/rehab-coach/">Rehabilitation Coach <span>↗</span></a>
+          <a href="#writing">Notes & experiments <span>↗</span></a>
+          <a href="#about">About this website <span>↗</span></a>
+        </section>
+        <section class="side-section tags-section">
+          <h3>Topics I explore</h3>
+          <div class="tags">
+            <a href="#projects">Python</a><a href="#projects">Computer Vision</a>
+            <a href="#projects">FastAPI</a><a href="#projects">OpenCV</a>
+            <a href="#projects">Raspberry Pi</a><a href="#writing">Software</a>
+            <a href="#writing">HCI</a><a href="#writing">Learning</a>
+          </div>
+        </section>
+        <section class="about-mini" id="about">
+          <div class="mini-mark">JC<span>.</span></div>
+          <h3>A bit about me</h3>
+          <p>I'm a Technical Computer Science student interested in building practical software and exploring the intersection of technology and people.</p>
+          <a href="#contact">More about me →</a>
+        </section>
+        <section class="contact-mini" id="contact">
+          <h3>Get in touch</h3>
+          <p>Have an idea, project or opportunity in mind?</p>
+          <a href="mailto:hello@jothancardozo.com">hello@jothancardozo.com ↗</a>
+        </section>
+      </aside>
+    </div>
+</Layout>

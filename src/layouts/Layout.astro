@@ -1,0 +1,55 @@
+---
+import '../styles/global.css';
+interface Props { title: string; description: string }
+const {title, description} = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content={description}>
+  <meta name="theme-color" content="#171717">
+  <title>{title} - Jothan Cardozo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar">
+    <a class="profile" href="/#home">
+      <div class="portrait"><span>JC</span></div>
+      <h1>Jothan Cardozo</h1>
+      <p>Computer Science student.<br>Curious about how things work.</p>
+    </a>
+
+    <nav class="navigation">
+      <a class="selected" href="/#home"><span class="nav-icon">⌂</span> HOME</a>
+      <a href="/#projects"><span class="nav-icon">▤</span> PROJECTS</a>
+      <a href="/#writing"><span class="nav-icon">☷</span> WRITING</a>
+      <a href="/#about"><span class="nav-icon">●</span> ABOUT</a>
+      <a href="/#contact"><span class="nav-icon">✉</span> CONTACT</a>
+    </nav>
+
+    <div class="social-links">
+      <a href="https://github.com/jothancardozo" aria-label="GitHub">⌘</a>
+      <a href="mailto:hello@jothancardozo.com" aria-label="Email">✉</a>
+    </div>
+    <div class="sidebar-footer">© {new Date().getFullYear()} Jothan Cardozo</div>
+  </aside>
+
+  <main id="home" class="content">
+    <header class="topbar">
+      <a href="/">Home</a>
+      <a class="search-link" href="/#projects"><span>⌕</span> Explore the site</a>
+    </header>
+
+    <slot />
+    <footer>Designed and built by Jothan Cardozo <a href="#home">BACK TO TOP ↑</a></footer>
+  </main>
+</div>
+
+</body>
+</html>

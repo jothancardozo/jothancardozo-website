@@ -1,0 +1,18 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+export async function getStaticPaths() {
+  const posts = await getCollection('posts', ({ data }) => !data.draft);
+  return posts.map(post => ({ params: { slug: post.id }, props: { post } }));
+}
+interface Props { post: CollectionEntry<'posts'> }
+const {post} = Astro.props;
+const { Content } = await render(post);
+---
+<Layout title={post.data.title} description={post.data.description}>
+  <article class="reading mx-auto max-w-3xl py-12 leading-7 text-base text-neutral-300">
+    <a class="text-[#c8a477] hover:underline" href={'/#'+post.data.section}>← Back to {post.data.section}</a>
+    <h1 class="my-6 text-3xl sm:text-4xl font-semibold leading-tight tracking-tight text-neutral-100">{post.data.title}</h1>
+    <Content />
+  </article>
+</Layout>

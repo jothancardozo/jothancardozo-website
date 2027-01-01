@@ -1,0 +1,27 @@
+---
+import type { CollectionEntry } from 'astro:content';
+interface Props { post: CollectionEntry<'posts'> }
+const {id,data} = Astro.props.post;
+const url = '/' + id + '/';
+---
+<article class="post-card">
+  <div class="post-copy">
+    <div class="post-category">{data.category}</div>
+    <a href={url} class="post-title">{data.title}</a>
+    <p>{data.description}</p>
+    <div class="post-meta"><span>⌑ &nbsp; {data.label}</span><span>{data.detail}</span></div>
+  </div>
+  <a class={'thumb thumb-'+data.art} href={url} aria-label={data.title}>
+    {data.art === 'camera' && <>
+            <div class="camera-device"><div class="camera-lens"></div><div class="camera-led"></div></div>
+            <span class="thumb-caption">ISPY / CAMERA SYSTEM</span>
+          </>}
+    {data.art === 'pose' && <>
+            <div class="pose-grid"><span class="joint j1"></span><span class="joint j2"></span><span class="joint j3"></span><span class="joint j4"></span><span class="joint j5"></span><span class="joint j6"></span><span class="joint j7"></span><span class="joint j8"></span><span class="joint j9"></span><span class="joint j10"></span><span class="joint j11"></span></div>
+            <span class="thumb-caption">MOVEMENT / ANALYSIS</span>
+          </>}
+    {data.art === 'notes' && <>
+            <div class="notes-symbol">&lt; / &gt;</div><span class="thumb-caption">THINK / TEST / IMPROVE</span>
+          </>}
+  </a>
+</article>
