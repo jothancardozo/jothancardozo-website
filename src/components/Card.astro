@@ -12,15 +12,16 @@ const url = '/' + id + '/';
     <div class="post-meta"><span>⌑ &nbsp; {data.label}</span><span>{data.detail}</span></div>
   </div>
   <a class={'thumb thumb-'+data.art} href={url} aria-label={data.title}>
-    {data.art === 'camera' && <>
+    {data.cover && <img class="cover-image" src={data.cover} alt="" />}
+    {!data.cover && data.art === 'camera' && <>
             <div class="camera-device"><div class="camera-lens"></div><div class="camera-led"></div></div>
             <span class="thumb-caption">ISPY / CAMERA SYSTEM</span>
           </>}
-    {data.art === 'pose' && <>
+    {!data.cover && data.art === 'pose' && <>
             <div class="pose-grid"><span class="joint j1"></span><span class="joint j2"></span><span class="joint j3"></span><span class="joint j4"></span><span class="joint j5"></span><span class="joint j6"></span><span class="joint j7"></span><span class="joint j8"></span><span class="joint j9"></span><span class="joint j10"></span><span class="joint j11"></span></div>
             <span class="thumb-caption">MOVEMENT / ANALYSIS</span>
           </>}
-    {data.art === 'notes' && <>
+    {!data.cover && data.art === 'notes' && <>
             <div class="notes-symbol">&lt; / &gt;</div><span class="thumb-caption">THINK / TEST / IMPROVE</span>
           </>}
   </a>

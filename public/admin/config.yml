@@ -1,0 +1,182 @@
+backend:
+  name: github
+  repo: jothancardozo/jothancardozo-website
+  branch: main
+media_folder: public/uploads
+public_folder: /uploads
+collections:
+- name: settings
+  label: Website
+  files:
+  - name: profile
+    label: Profile and homepage
+    file: src/data/profile.json
+    format: json
+    fields:
+    - name: name
+      label: Display name
+      widget: string
+      required: true
+    - name: intro
+      label: Introduction
+      widget: string
+      required: true
+    - name: tagline
+      label: Tagline
+      widget: string
+      required: true
+    - name: photo
+      label: Portrait
+      widget: image
+      required: false
+    - name: email
+      label: Public email
+      widget: string
+      required: true
+    - name: github
+      label: GitHub URL
+      widget: string
+      required: true
+      pattern:
+      - ^https://github[.]com/.+
+      - Use a full GitHub link
+    - name: linkedin
+      label: LinkedIn URL
+      widget: string
+      required: false
+    - name: headline
+      label: Featured headline
+      widget: string
+      required: true
+    - name: summary
+      label: Featured summary
+      widget: text
+      required: true
+    - name: about
+      label: About me
+      widget: text
+      required: true
+    - name: contact
+      label: Contact invitation
+      widget: string
+      required: true
+    - name: topics
+      label: Topics
+      widget: list
+      required: false
+- name: posts
+  label: Projects and writing
+  folder: src/content/posts
+  create: true
+  extension: md
+  format: frontmatter
+  slug: '{{slug}}'
+  fields:
+  - name: title
+    label: Title
+    widget: string
+  - name: description
+    label: Card summary
+    widget: text
+  - name: section
+    label: Show under
+    widget: select
+    options:
+    - projects
+    - writing
+    default: writing
+  - name: category
+    label: Category
+    widget: string
+    default: NOTES
+  - name: cover
+    label: Cover image
+    widget: image
+    required: false
+  - name: art
+    label: Illustration if no image
+    widget: select
+    options:
+    - notes
+    - camera
+    - pose
+    default: notes
+  - name: label
+    label: Footer label
+    widget: string
+    default: FIELD NOTES
+  - name: detail
+    label: Footer detail
+    widget: string
+    default: READ
+  - name: order
+    label: Display order (lowest first)
+    widget: number
+    value_type: int
+    default: 0
+  - name: draft
+    label: Hide from site (source is public)
+    widget: boolean
+    default: false
+    required: false
+  - name: body
+    label: Article
+    widget: markdown
+- name: advanced
+  label: MDX article
+  files:
+  - name: learning
+    label: Learning by building
+    file: src/content/posts/learning-by-building.mdx
+    format: frontmatter
+    fields:
+    - name: title
+      label: Title
+      widget: string
+    - name: description
+      label: Card summary
+      widget: text
+    - name: section
+      label: Show under
+      widget: select
+      options:
+      - projects
+      - writing
+      default: writing
+    - name: category
+      label: Category
+      widget: string
+      default: NOTES
+    - name: cover
+      label: Cover image
+      widget: image
+      required: false
+    - name: art
+      label: Illustration if no image
+      widget: select
+      options:
+      - notes
+      - camera
+      - pose
+      default: notes
+    - name: label
+      label: Footer label
+      widget: string
+      default: FIELD NOTES
+    - name: detail
+      label: Footer detail
+      widget: string
+      default: READ
+    - name: order
+      label: Display order (lowest first)
+      widget: number
+      value_type: int
+      default: 0
+    - name: draft
+      label: Hide from site (source is public)
+      widget: boolean
+      default: false
+      required: false
+    - name: body
+      label: Article with MDX markup
+      widget: text

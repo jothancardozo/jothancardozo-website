@@ -13,6 +13,7 @@ const { Content } = await render(post);
   <article class="reading mx-auto max-w-3xl py-12 leading-7 text-base text-neutral-300">
     <a class="text-[#c8a477] hover:underline" href={'/#'+post.data.section}>← Back to {post.data.section}</a>
     <h1 class="my-6 text-3xl sm:text-4xl font-semibold leading-tight tracking-tight text-neutral-100">{post.data.title}</h1>
+    {post.data.cover && <img class="w-full rounded-xl" src={post.data.cover} alt="" />}
     <Content />
   </article>
 </Layout>

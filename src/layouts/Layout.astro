@@ -1,4 +1,6 @@
 ---
+import profile from '../data/profile';
+const initials = profile.name.trim().split(/\s+/).map(part=>part[0]).slice(0,2).join('');
 import '../styles/global.css';
 interface Props { title: string; description: string }
 const {title, description} = Astro.props;
@@ -10,7 +12,7 @@ const {title, description} = Astro.props;
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content={description}>
   <meta name="theme-color" content="#171717">
-  <title>{title} - Jothan Cardozo</title>
+  <title>{title} - {profile.name}</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -20,9 +22,11 @@ const {title, description} = Astro.props;
 <div class="layout">
   <aside class="sidebar">
     <a class="profile" href="/#home">
-      <div class="portrait"><span>JC</span></div>
-      <h1>Jothan Cardozo</h1>
-      <p>Computer Science student.<br>Curious about how things work.</p>
+      <div class:list={['portrait', { photographed: profile.photo }]}>
+        {profile.photo ? <img src={profile.photo} alt={profile.name} /> : <span>{initials}</span>}
+      </div>
+      <h1>{profile.name}</h1>
+      <p>{profile.intro}<br>{profile.tagline}</p>
     </a>
 
     <nav class="navigation">
@@ -34,10 +38,11 @@ const {title, description} = Astro.props;
     </nav>
 
     <div class="social-links">
-      <a href="https://github.com/jothancardozo" aria-label="GitHub">⌘</a>
-      <a href="mailto:hello@jothancardozo.com" aria-label="Email">✉</a>
+      {profile.linkedin && /^https:\/\//.test(profile.linkedin) && <a href={profile.linkedin} aria-label="LinkedIn">in</a>}
+      <a href={profile.github} aria-label="GitHub">⌘</a>
+      <a href={`mailto:${profile.email}`} aria-label="Email">✉</a>
     </div>
-    <div class="sidebar-footer">© {new Date().getFullYear()} Jothan Cardozo</div>
+    <div class="sidebar-footer">© {new Date().getFullYear()} {profile.name}</div>
   </aside>
 
   <main id="home" class="content">
@@ -47,7 +52,7 @@ const {title, description} = Astro.props;
     </header>
 
     <slot />
-    <footer>Designed and built by Jothan Cardozo <a href="#home">BACK TO TOP ↑</a></footer>
+    <footer>Designed and built by {profile.name} <a href="#home">BACK TO TOP ↑</a></footer>
   </main>
 </div>
 

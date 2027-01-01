@@ -1,4 +1,6 @@
 ---
+import profile from '../data/profile';
+const initials = profile.name.trim().split(/\s+/).map(part=>part[0]).slice(0,2).join('');
 import { getCollection } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
 import Card from '../components/Card.astro';
@@ -7,14 +9,14 @@ const posts = (await getCollection('posts', ({data}) => !data.draft))
 const projects = posts.filter(post => post.data.section === 'projects');
 const writing = posts.filter(post => post.data.section === 'writing');
 ---
-<Layout title="Home" description="Jothan Cardozo - projects, writing and experiments in software and technology.">
+<Layout title="Home" description={profile.summary}>
     <div class="content-grid">
       <section class="feed">
         <article class="featured-post">
           <div class="post-copy">
             <div class="post-category"><span class="category-dot"></span> FEATURED PROJECT</div>
-            <a href="#projects" class="post-title">Building things with code, curiosity and a camera</a>
-            <p>A collection of projects and experiments across software engineering, computer vision and interactive technology.</p>
+            <a href="#projects" class="post-title">{profile.headline}</a>
+            <p>{profile.summary}</p>
             <div class="post-meta"><span>⌑ &nbsp; PROJECTS</span><span>↗ &nbsp; EXPLORE</span></div>
           </div>
           <a class="thumb thumb-feature" href="#projects" aria-label="View featured projects">
@@ -38,31 +40,26 @@ const writing = posts.filter(post => post.data.section === 'writing');
 
       <aside class="rightbar">
         <section class="side-section">
-          <h3>Recently updated</h3>
-          <a href="/ispy/">iSpy - Smart Camera <span>↗</span></a>
-          <a href="/rehab-coach/">Rehabilitation Coach <span>↗</span></a>
-          <a href="#writing">Notes & experiments <span>↗</span></a>
+          <h3>Quick links</h3>
+          {posts.slice(0, 3).map(({id,data}) => <a href={'/'+id+'/'}>{data.title}<span>↗</span></a>)}
           <a href="#about">About this website <span>↗</span></a>
         </section>
         <section class="side-section tags-section">
           <h3>Topics I explore</h3>
           <div class="tags">
-            <a href="#projects">Python</a><a href="#projects">Computer Vision</a>
-            <a href="#projects">FastAPI</a><a href="#projects">OpenCV</a>
-            <a href="#projects">Raspberry Pi</a><a href="#writing">Software</a>
-            <a href="#writing">HCI</a><a href="#writing">Learning</a>
+            {profile.topics?.map(topic => <a href="#projects">{topic}</a>)}
           </div>
         </section>
         <section class="about-mini" id="about">
-          <div class="mini-mark">JC<span>.</span></div>
+          <div class="mini-mark">{initials}<span>.</span></div>
           <h3>A bit about me</h3>
-          <p>I'm a Technical Computer Science student interested in building practical software and exploring the intersection of technology and people.</p>
+          <p>{profile.about}</p>
           <a href="#contact">More about me →</a>
         </section>
         <section class="contact-mini" id="contact">
           <h3>Get in touch</h3>
-          <p>Have an idea, project or opportunity in mind?</p>
-          <a href="mailto:hello@jothancardozo.com">hello@jothancardozo.com ↗</a>
+          <p>{profile.contact}</p>
+          <a href={`mailto:${profile.email}`}>{profile.email} ↗</a>
         </section>
       </aside>
     </div>

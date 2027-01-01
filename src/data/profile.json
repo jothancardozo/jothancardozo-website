@@ -1,0 +1,23 @@
+{
+  "name": "Jothan Cardozo",
+  "intro": "Computer Science student.",
+  "tagline": "Curious about how things work.",
+  "photo": "",
+  "email": "hello@jothancardozo.com",
+  "github": "https://github.com/jothancardozo",
+  "linkedin": "",
+  "headline": "Building things with code, curiosity and a camera",
+  "summary": "A collection of projects and experiments across software engineering, computer vision and interactive technology.",
+  "about": "I'm a Technical Computer Science student interested in building practical software and exploring the intersection of technology and people.",
+  "contact": "Have an idea, project or opportunity in mind?",
+  "topics": [
+    "Python",
+    "Computer Vision",
+    "FastAPI",
+    "OpenCV",
+    "Raspberry Pi",
+    "Software",
+    "HCI",
+    "Learning"
+  ]
+}

@@ -13,6 +13,7 @@ const posts = defineCollection({
     label: z.string().default('FIELD NOTES'),
     detail: z.string().default('↗  READ'),
     order: z.number().default(0),
+    cover: z.string().nullish(),
     draft: z.boolean().default(false),
   }),
 });

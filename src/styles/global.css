@@ -84,3 +84,8 @@ footer span{letter-spacing:1px;font-size:9px}
 .reading pre{padding:1rem;overflow:auto}
 .reading img{max-width:100%}
 .reading{overflow-wrap:anywhere}
+
+.portrait.photographed::before,.portrait.photographed::after{display:none}
+.portrait img,.cover-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.side-section a,.contact-mini,.profile,.post-title{overflow-wrap:anywhere}
+.sidebar{overflow-y:auto}
