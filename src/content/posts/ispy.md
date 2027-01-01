@@ -1,12 +1,14 @@
 ---
 title: iSpy - Intelligent Camera System
 description: A Raspberry Pi 5 smart camera with a web dashboard and authenticated access.
-category: Embedded systems
 section: projects
+category: Embedded systems
+cover: /uploads/Crisp Live Monitoring Dashboard.png
 art: camera
 label: Python · FastAPI · SQLite · Raspberry Pi
 detail: View project
 order: 2
+draft: false
 ---
 
 The iSpy team project puts a web interface in front of a Raspberry Pi 5 camera. The design question is simple. What should someone need to know about the Pi to use the camera?
