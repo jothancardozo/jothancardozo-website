@@ -1,0 +1,37 @@
+---
+import Layout from '../layouts/Layout.astro';
+import profile from '../data/profile';
+import { pdf } from '../data/resume.json';
+const original = pdf === '/uploads/Jothan-Cardozo-Resume.pdf';
+---
+<Layout title="Resume" description={profile.name + ' - Education, experience and projects.'}>
+  <section class="resume">
+    <div class="toolbar">
+      <h2>Resume</h2>
+      <div class="actions">
+        <a href={pdf} target="_blank" rel="noopener">Open PDF ↗</a>
+        <a class="download" href={pdf} download>Download PDF ↓</a>
+      </div>
+    </div>
+    {original ? (
+      <a class="sheet" href={pdf} target="_blank" rel="noopener">
+        <img width="1548" height="2189" src="/uploads/Jothan-Cardozo-Resume.png" alt={profile.name + ' - Resume. Open the text PDF in a new tab.'} />
+      </a>
+    ) : (
+      <iframe src={pdf+'#view=FitH'} title={profile.name+' - Resume'}></iframe>
+    )}
+  </section>
+</Layout>
+<style>
+  .resume{max-width:850px;margin:auto}
+  .toolbar,.actions{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+  .toolbar{justify-content:space-between;margin:26px 0 20px}
+  h2{font-size:26px;margin:0;letter-spacing:-.6px}
+  .actions{font-size:13px;color:#d4b38d}
+  .download{padding:10px 14px;border-radius:7px;border:1px solid #69553e}
+  .actions a:hover{color:white}
+  .sheet,img,iframe{display:block;width:100%;border:none;border-radius:6px}
+  img{height:auto}
+  iframe{height:80vh;background:white}
+  @media(max-width:520px){.toolbar{gap:10px}.actions{gap:10px;font-size:12px}.download{padding:8px}h2{font-size:21px}}
+</style>

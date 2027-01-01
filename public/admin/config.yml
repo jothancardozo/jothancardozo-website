@@ -64,6 +64,19 @@ collections:
       label: Topics
       widget: list
       required: false
+  - name: resume
+    label: Resume
+    file: src/data/resume.json
+    format: json
+    fields:
+    - name: pdf
+      label: Public resume PDF
+      widget: file
+      hint: Upload a PDF with a new filename. This document is public. Check contact
+        details first.
+      pattern:
+      - ^/uploads/.+[.][pP][dD][fF]$
+      - Choose a PDF in the media library.
 - name: posts
   label: Projects and writing
   folder: src/content/posts
