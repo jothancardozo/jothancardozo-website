@@ -1,12 +1,12 @@
 ---
-title: "A rehabilitation coach that responds to movement"
-description: "A concept combining pose estimation and breathing feedback to create a more supportive rehabilitation experience."
-category: "INTERACTIVE TECHNOLOGY · HCI"
-art: "pose"
-section: "projects"
-label: "CONCEPT PROJECT"
-detail: "POSE · FEEDBACK"
-order: 2
+title: AI-Powered Rehabilitation Coach
+description: A Figma prototype exploring how posture and breathing could guide the pace of rehabilitation exercises.
+category: Interaction design
+section: projects
+art: pose
+label: Figma · Computer vision · Pose estimation
+detail: View project
+order: 3
 ---
 
 This concept explores how a rehabilitation exercise could respond to a person’s pace. The design combines pose estimates with breathing and heart rate signals.

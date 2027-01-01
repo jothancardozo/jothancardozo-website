@@ -1,28 +1,48 @@
 ---
 import type { CollectionEntry } from 'astro:content';
-interface Props { post: CollectionEntry<'posts'> }
-const {id,data} = Astro.props.post;
-const url = '/' + id + '/';
+interface Props {post:CollectionEntry<'posts'>}
+const {id,data}=Astro.props.post;
+const project=data.section==='projects';
+const url=project?'/projects/posts/'+id+'/':'/posts/'+id+'/';
+const art=data.art;
 ---
-<article class="post-card">
+<a class="post-card" data-kind={project?'projects':'posts'} href={url} hidden={!project}>
   <div class="post-copy">
     <div class="post-category">{data.category}</div>
-    <a href={url} class="post-title">{data.title}</a>
+    <h3 class="post-title">{data.title}</h3>
     <p>{data.description}</p>
-    <div class="post-meta"><span>⌑ &nbsp; {data.label}</span><span>{data.detail}</span></div>
+    <div class="post-meta">{data.label}</div>
   </div>
-  <a class={'thumb thumb-'+data.art} href={url} aria-label={data.title}>
-    {data.cover && <img class="cover-image" src={data.cover} alt="" />}
-    {!data.cover && data.art === 'camera' && <>
-            <div class="camera-device"><div class="camera-lens"></div><div class="camera-led"></div></div>
-            <span class="thumb-caption">ISPY / CAMERA SYSTEM</span>
-          </>}
-    {!data.cover && data.art === 'pose' && <>
-            <div class="pose-grid"><span class="joint j1"></span><span class="joint j2"></span><span class="joint j3"></span><span class="joint j4"></span><span class="joint j5"></span><span class="joint j6"></span><span class="joint j7"></span><span class="joint j8"></span><span class="joint j9"></span><span class="joint j10"></span><span class="joint j11"></span></div>
-            <span class="thumb-caption">MOVEMENT / ANALYSIS</span>
-          </>}
-    {!data.cover && data.art === 'notes' && <>
-            <div class="notes-symbol">&lt; / &gt;</div><span class="thumb-caption">THINK / TEST / IMPROVE</span>
-          </>}
-  </a>
-</article>
+  <div class={'thumb art-'+art} aria-hidden="true">
+    {data.cover ? <img src={data.cover} class="cover-image" alt=""/> :
+    <svg viewBox="0 0 240 180" width="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      {art==='calendar' && <g transform="rotate(-7 120 90)">
+        <rect x="57" y="47" width="143" height="109" rx="10" fill="#33463e"/>
+        <rect x="40" y="30" width="149" height="112" rx="10" fill="#1a302c"/>
+        <path d="M40 57h149M65 22v17m99-17v17M50 84h129M50 110h129M82 64v69m32-69v69m32-69v69" opacity=".55"/>
+        <path d="M56 72h16m23 25h36m-8 26h47" stroke="#e2bc88" stroke-width="9"/>
+        <circle cx="164" cy="72" r="5" fill="currentColor"/>
+      </g>}
+      {art==='camera' && <g transform="rotate(6 120 90)">
+        <rect x="45" y="40" width="150" height="100" rx="15" fill="#162a33"/>
+        <path d="M75 40l8-13h55l8 13M52 54v72M175 62h9"/>
+        {[45,36,28,16].map((r,i)=><circle cx="117" cy="90" r={r} stroke-opacity={i===2?.4:1}/>)}
+        <circle cx="110" cy="84" r="6" fill="#c2e2ef"/><circle cx="176" cy="79" r="4" fill="#efb285" stroke="none"/>
+      </g>}
+      {art==='pose' && <g>
+        <circle cx="120" cy="90" r="69" stroke-opacity=".25" stroke-dasharray="3 7"/>
+        <circle cx="119" cy="37" r="13"/>
+        <path d="M119 50l-5 48m-58-58 18 32 44-13 38 14 23-41M114 98l-30 21-25 28m55-49 31 18 16 36" stroke-width="4"/>
+        {[[56,40],[74,72],[118,59],[156,73],[179,32],[114,98],[84,119],[59,147],[145,116],[161,152]].map(([cx,cy])=><circle cx={cx} cy={cy} r="5" fill="#e6b589" stroke="none"/>)}
+      </g>}
+      {art==='voice' && [8,20,12,36,52,29,76,105,65,30,50,86,128,93,58,22,47,66,34,15,29,8].map((v,i)=><path d={'M'+(25+i*9)+' '+(90-v/2)+'v'+v} stroke-width="5" stroke-opacity={.5+v/240}/>)}
+      {art==='movies' && <g transform="rotate(-8 120 90)">
+        <rect x="46" y="69" width="148" height="84" rx="5" fill="#2b2125"/>
+        <path d="M46 90h148M46 69l-4-19 145-27 4 19z"/>
+        {[0,1,2,3,4].map(i=><path d={'M'+(56+i*28)+' 71l12 16M'+(54+i*28)+' '+(49-i*5.2)+'l15 14'}/>)}
+        <path d="M110 106l26 15-26 15z" fill="currentColor"/>
+      </g>}
+      {art==='notes' && <path d="M88 51L48 90l40 39m64-78 40 39-40 39m-17-92-30 106" stroke-width="5"/>}
+    </svg>}
+  </div>
+</a>

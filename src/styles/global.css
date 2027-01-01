@@ -89,3 +89,66 @@ footer span{letter-spacing:1px;font-size:9px}
 .portrait img,.cover-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .side-section a,.contact-mini,.profile,.post-title{overflow-wrap:anywhere}
 .sidebar{overflow-y:auto}
+[hidden]{display:none!important}
+.sidebar{width:clamp(212px,20vw,295px);padding:clamp(20px,5vh,45px) 24px 18px}
+.content{margin-left:clamp(212px,20vw,295px);padding-inline:clamp(20px,3vw,52px)}
+.portrait{width:138px;height:138px;margin-bottom:22px}
+.profile h1{font-size:25px}.profile p{font-size:14px}
+.navigation{margin-top:clamp(18px,5vh,48px)}
+.navigation a{height:46px;font-size:13px}
+.topbar{height:72px;gap:14px}
+.topbar>div{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.finder{display:flex;align-items:center;gap:10px;border:1px solid #424242;padding:10px 15px;border-radius:28px;width:min(410px,80%);background:#1d1d1d}
+.finder:focus-within{border-color:#caab87}
+.finder input{color:#eee;background:none;border:none;outline:none;font:inherit;font-size:14px;min-width:0;width:100%;color-scheme:dark}
+.finder input::placeholder{color:#aaa}
+.content-grid{grid-template-columns:minmax(0,1fr) clamp(188px,16vw,240px);gap:clamp(20px,2.6vw,42px);padding-top:25px}
+.feed{grid-column:1;grid-row:1}
+.feed h2,.post-title{margin:0}
+.feed h2{font-size:22px;letter-spacing:-.5px;margin-bottom:20px}
+.rightbar{grid-column:2;grid-row:1;align-self:start;position:sticky;top:25px;display:block;padding:0}
+.rightbar h3{font-size:15px;margin:6px 0 15px}
+.filters{display:grid;gap:5px}
+.filters button{cursor:pointer;font:inherit;font-size:14px;border:1px solid transparent;color:#bbb;background:none;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;border-radius:8px}
+.filters button:hover{background:#222}
+.filters button[aria-pressed=true]{color:#dfc099;background:#302922;border-color:#493c30}
+.filters span{font-size:12px;font-variant-numeric:tabular-nums}
+.about-mini{margin-top:20px;padding-top:15px}
+.about-mini p{font-size:13px;line-height:1.65;color:#aaa;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:6;overflow:hidden}
+.about-mini a{font-size:13px}
+.post-card{grid-template-columns:1fr 34%;min-height:0;margin-bottom:18px}
+.post-card .post-copy{padding:24px}
+.post-card .post-title{font-size:clamp(19px,1.55vw,25px);line-height:1.25}
+.post-card:hover .post-title{color:#e0bf97}
+.post-card .post-copy p{color:#aeaeae;font-size:14px;line-height:1.55}
+.post-category{margin-bottom:12px;text-transform:uppercase}
+.post-meta{color:#aaa;font-size:11px;line-height:1.6;letter-spacing:.35px}
+.post-card .thumb{min-height:155px;background-color:#322a24;color:#d9b58a}
+.thumb svg{max-width:290px;max-height:220px}
+.thumb.art-calendar{background:#213a34;color:#9ad1bb}
+.thumb.art-camera{background:#1c303d;color:#96c3dd}
+.thumb.art-pose{background:#30293d;color:#b4a4db}
+.thumb.art-voice{background:#3a2b21;color:#ffba77}
+.thumb.art-movies{background:#3e252c;color:#e2a1ad}
+.tech,#empty{color:#c8a477}
+@media(max-height:650px) and (min-width:701px){
+.sidebar{padding-block:15px}.portrait{width:78px;height:78px;margin-bottom:12px}.portrait:not(.photographed){display:none}
+.navigation{gap:2px;margin-top:15px}.navigation a{height:36px}.social-links{padding-bottom:9px}.sidebar-footer{padding-top:8px}
+}
+@media(max-width:1000px){
+.content-grid{grid-template-columns:1fr;gap:20px}
+.rightbar{grid-column:1;grid-row:1;position:static;border:0;display:flex;align-items:center;justify-content:space-between}
+.feed{grid-row:2}.filters{display:flex}.filters button{gap:12px}.rightbar>h3,.about-mini h3,.about-mini p{display:none}
+.about-mini{padding:0;margin:0;border:0}
+}
+@media(max-width:700px){
+.sidebar{width:auto;padding:15px 18px 8px}.content{margin:0;padding-inline:16px}
+.profile h1{font-size:18px}.profile p{font-size:11px}.portrait{width:58px;height:58px;margin:0}
+.navigation{margin-top:13px}.navigation a{height:36px;font-size:11px}
+.topbar{height:60px}.finder{width:100%}.finder input{font-size:16px}.topbar:has(.finder)>div{display:none}
+.content-grid{padding-top:14px;gap:16px}.rightbar{flex-wrap:wrap;gap:6px}
+.filters button{font-size:13px;gap:7px;padding:8px}.about-mini a{font-size:12px}
+.post-card{grid-template-columns:1fr}.post-card .post-copy{padding:20px}.post-card .thumb{height:165px}
+.thumb svg{height:100%}.feed h2{font-size:20px;margin-bottom:13px}
+}
+@media(max-height:500px) and (min-width:701px){.sidebar{position:absolute;height:auto;min-height:100vh}.rightbar{position:static}}

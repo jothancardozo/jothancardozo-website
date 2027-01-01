@@ -1,0 +1,17 @@
+---
+import Layout from '../layouts/Layout.astro';
+import profile from '../data/profile';
+---
+<Layout title="About" description={profile.about}>
+  <article class="reading mx-auto max-w-3xl py-12 leading-7 text-base text-neutral-300">
+    <div class="post-category">ABOUT ME</div>
+    <h2>Hi, I’m {profile.name}.</h2>
+    <p>{profile.about}</p>
+    <p>I study Technical Computer Science at the University of Twente in the Netherlands. I like projects where I can see the result of a piece of code, whether that’s a light responding to a voice command or a Raspberry Pi camera connecting to a browser.</p>
+    <h2>What I work on</h2>
+    <p>My projects range from a teacher scheduling app built with Vue.js and FastAPI to a Figma prototype exploring how a rehabilitation coach could respond to movement. The scheduling project, Topicus, received the Best Project award at EEMCS.</p>
+    <p>Outside computer science, I play the violin and have worked on a donation drive for care homes in Goa.</p>
+    <p><a href="/">View projects →</a> &nbsp; <a href="/resume/">Resume →</a></p>
+    <p>{profile.contact} <a href={profile.github}>Find me on GitHub</a></p>
+  </article>
+</Layout>

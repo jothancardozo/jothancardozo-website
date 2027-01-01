@@ -78,7 +78,7 @@ collections:
       - ^/uploads/.+[.][pP][dD][fF]$
       - Choose a PDF in the media library.
 - name: posts
-  label: Projects and writing
+  label: Projects and posts
   folder: src/content/posts
   create: true
   extension: md
@@ -95,8 +95,10 @@ collections:
     label: Show under
     widget: select
     options:
-    - projects
-    - writing
+    - label: Projects
+      value: projects
+    - label: Posts
+      value: writing
     default: writing
   - name: category
     label: Category
@@ -113,6 +115,9 @@ collections:
     - notes
     - camera
     - pose
+    - calendar
+    - voice
+    - movies
     default: notes
   - name: label
     label: Footer label
@@ -153,8 +158,10 @@ collections:
       label: Show under
       widget: select
       options:
-      - projects
-      - writing
+      - label: Projects
+        value: projects
+      - label: Posts
+        value: writing
       default: writing
     - name: category
       label: Category
@@ -171,6 +178,9 @@ collections:
       - notes
       - camera
       - pose
+      - calendar
+      - voice
+      - movies
       default: notes
     - name: label
       label: Footer label

@@ -9,7 +9,7 @@ const posts = defineCollection({
     description: z.string(),
     section: z.enum(['projects','writing']).default('writing'),
     category: z.string().default('NOTES · SOFTWARE'),
-    art: z.enum(['camera','pose','notes']).default('notes'),
+    art: z.enum(['camera','pose','notes','calendar','voice','movies']).default('notes'),
     label: z.string().default('FIELD NOTES'),
     detail: z.string().default('↗  READ'),
     order: z.number().default(0),

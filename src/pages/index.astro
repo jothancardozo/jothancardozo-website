@@ -1,66 +1,60 @@
 ---
-import profile from '../data/profile';
-const initials = profile.name.trim().split(/\s+/).map(part=>part[0]).slice(0,2).join('');
 import { getCollection } from 'astro:content';
+import profile from '../data/profile';
 import Layout from '../layouts/Layout.astro';
 import Card from '../components/Card.astro';
-const posts = (await getCollection('posts', ({data}) => !data.draft))
+const entries = (await getCollection('posts', ({data}) => !data.draft))
   .sort((a,b) => a.data.order - b.data.order || a.id.localeCompare(b.id));
-const projects = posts.filter(post => post.data.section === 'projects');
-const writing = posts.filter(post => post.data.section === 'writing');
+const count = entries.filter(p => p.data.section === 'projects').length;
 ---
 <Layout title="Home" description={profile.summary}>
-    <div class="content-grid">
-      <section class="feed">
-        <article class="featured-post">
-          <div class="post-copy">
-            <div class="post-category"><span class="category-dot"></span> FEATURED PROJECT</div>
-            <a href="#projects" class="post-title">{profile.headline}</a>
-            <p>{profile.summary}</p>
-            <div class="post-meta"><span>⌑ &nbsp; PROJECTS</span><span>↗ &nbsp; EXPLORE</span></div>
-          </div>
-          <a class="thumb thumb-feature" href="#projects" aria-label="View featured projects">
-            <div class="feature-window">
-              <div class="window-bar"><i></i><i></i><i></i><span>PROJECTS / 2027</span></div>
-              <div class="window-content"><div class="window-sidebar"></div><div class="window-main"><b></b><b></b><b></b><div class="window-chart"><span></span><span></span><span></span><span></span><span></span><span></span></div></div></div>
-            </div>
-            <span class="thumb-caption">IDEAS → PROTOTYPES → PROJECTS</span>
-          </a>
-        </article>
-
-        <div class="feed-heading" id="projects"><h2>Projects & experiments</h2><span>WHAT I'VE BEEN WORKING ON</span></div>
-
-        {projects.map(post => <Card post={post} />)}
-
-        
-
-        <div class="feed-heading" id="writing"><h2>Notes from the process</h2><span>LEARNING IN PUBLIC</span></div>
-        {writing.map(post => <Card post={post} />)}
+  <label slot="search" class="finder">
+    <svg width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>
+    <input type="search" id="query" aria-label="Search projects and posts" placeholder="Search projects and posts" />
+  </label>
+  <div class="content-grid">
+    <aside class="rightbar">
+      <h3>Browse</h3>
+      <div class="filters">
+        <button type="button" data-type="projects" aria-pressed="true">Projects <span>{count}</span></button>
+        <button type="button" data-type="posts" aria-pressed="false">Posts <span>{entries.length-count}</span></button>
+      </div>
+      <section class="about-mini">
+        <h3>A bit about me</h3>
+        <p>{profile.about}</p>
+        <a href="/about/">More about me →</a>
       </section>
-
-      <aside class="rightbar">
-        <section class="side-section">
-          <h3>Quick links</h3>
-          {posts.slice(0, 3).map(({id,data}) => <a href={'/'+id+'/'}>{data.title}<span>↗</span></a>)}
-          <a href="#about">About this website <span>↗</span></a>
-        </section>
-        <section class="side-section tags-section">
-          <h3>Topics I explore</h3>
-          <div class="tags">
-            {profile.topics?.map(topic => <a href="#projects">{topic}</a>)}
-          </div>
-        </section>
-        <section class="about-mini" id="about">
-          <div class="mini-mark">{initials}<span>.</span></div>
-          <h3>A bit about me</h3>
-          <p>{profile.about}</p>
-          <a href="#contact">More about me →</a>
-        </section>
-        <section class="contact-mini" id="contact">
-          <h3>Get in touch</h3>
-          <p>{profile.contact}</p>
-          <a href={`mailto:${profile.email}`}>{profile.email} ↗</a>
-        </section>
-      </aside>
-    </div>
+    </aside>
+    <section class="feed">
+      <h2 id="heading" aria-live="polite">Projects</h2>
+      {entries.map(post => <Card post={post}/>)}
+      <p id="empty" role="status" hidden></p>
+    </section>
+  </div>
+  <script is:inline>
+  (() => {
+    const q = document.querySelector('#query');
+    const heading = document.querySelector('#heading');
+    const empty = document.querySelector('#empty');
+    const buttons = [...document.querySelectorAll('[data-type]')];
+    const cards = [...document.querySelectorAll('[data-kind]')];
+    let type = new URLSearchParams(location.search).get('type')==='posts'?'posts':'projects';
+    function refresh(){
+      const terms = q.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+      let shown = 0;
+      const available = cards.some(c=>c.dataset.kind===type);
+      for(const card of cards){
+        card.hidden = card.dataset.kind!==type || !terms.every(t=>card.textContent.toLowerCase().includes(t));
+        if (!card.hidden) shown++;
+      }
+      buttons.forEach(b=>b.setAttribute('aria-pressed', String(b.dataset.type===type)));
+      heading.textContent=(type==='projects'?'Projects':'Posts')+(terms.length?' ('+shown+')':'');
+      empty.hidden=shown>0;
+      empty.textContent = available?'No matches. Try another keyword.':'No '+type+' published yet.';
+    }
+    buttons.forEach(b=>b.onclick=()=>{type=b.dataset.type;refresh()});
+    q.oninput=refresh;
+    refresh();
+  })();
+  </script>
 </Layout>

@@ -1,12 +1,12 @@
 ---
-title: "iSpy - A Raspberry Pi smart camera"
-description: "Exploring a compact camera system with a FastAPI backend, authentication and a simple web interface."
-category: "COMPUTER VISION · PYTHON"
-art: "camera"
-section: "projects"
-label: "RASPBERRY PI 5"
-detail: "FASTAPI · SQLITE"
-order: 1
+title: iSpy - Intelligent Camera System
+description: A Raspberry Pi 5 smart camera with a web dashboard and authenticated access.
+category: Embedded systems
+section: projects
+art: camera
+label: Python · FastAPI · SQLite · Raspberry Pi
+detail: View project
+order: 2
 ---
 
 The iSpy team project puts a web interface in front of a Raspberry Pi 5 camera. The design question is simple. What should someone need to know about the Pi to use the camera?
